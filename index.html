@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>3D 流麻收藏卡 · 7 主题限定展厅</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #07080b; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .switcher {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 999;
+    display: flex; align-items: center; gap: 4px; padding: 4px;
+    max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none;
+    border-radius: 999px;
+    background: rgba(18, 20, 26, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+  .switcher::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none; border: 0; background: transparent; color: rgba(235, 238, 246, 0.72);
+    padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+    white-space: nowrap; cursor: pointer; transition: all 0.18s ease;
+  }
+  .tab:hover { color: #fff; background: rgba(255, 255, 255, 0.09); }
+  .tab.active { color: #111318; background: rgba(246, 247, 250, 0.96); font-weight: 600; }
+  @media (max-width: 640px) {
+    .switcher { top: 12px; padding: 3px; }
+    .tab { padding: 6px 11px; font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="switcher" aria-label="切换闪卡主题">
+    <button class="tab active" data-src="candy_shop.html">糖果小铺</button>
+    <button class="tab" data-src="dunhuang_mural.html">敦煌壁画</button>
+    <button class="tab" data-src="gothic_moon.html">哥特月夜</button>
+    <button class="tab" data-src="toy_capsule.html">扭蛋游乐园</button>
+    <button class="tab" data-src="mecha_hangar.html">机库工业</button>
+    <button class="tab" data-src="pixel_quest.html">像素冒险</button>
+    <button class="tab" data-src="royal_pet.html">皇家萌宠</button>
+  </nav>
+  <iframe id="stage" src="candy_shop.html" allow="accelerometer; gyroscope"></iframe>
+  <script>
+    const stage = document.getElementById('stage');
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        stage.src = btn.dataset.src;
+      });
+    });
+  </script>
+</body>
+</html>
